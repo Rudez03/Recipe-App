@@ -369,6 +369,7 @@ struct EditRecipe: View {
 			}
 			.frame(maxWidth: .infinity, alignment: .leading)
 			// .padding()
+			.navigationTitle("Editing Original Recipe")
 			.navigationBarTitleDisplayMode(.inline)
 //MARK: - Save/Cancel actions
 			.toolbar {

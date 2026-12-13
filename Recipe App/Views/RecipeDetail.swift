@@ -72,7 +72,7 @@ struct RecipeDetail: View {
                         Label("\(recipe.displayTime)", systemImage: "clock")
                         Spacer()
                         
-                        if let servings = recipe.servings {
+                        if let servings = recipe.servings, servings > 0 {
                             Label(
                                     "\(servings) servings",
                                     systemImage: "person.crop.circle"
@@ -80,8 +80,12 @@ struct RecipeDetail: View {
                             .padding(5)
                         }
                         else {
-                            Label("Serving Size", systemImage: "person.crop.circle")
-								
+							Button {
+								isEdit.toggle()
+							} label: {
+								Label("Add Servings", systemImage: "person.crop.circle")
+							}
+                           
 						}
                     }
                     .padding(.bottom, 3)
