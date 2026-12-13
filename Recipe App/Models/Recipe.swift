@@ -24,6 +24,7 @@ class Recipe: Identifiable {
 	var prepTime: String
     var totalMins: Int
     var servings: Int?
+	var scaledServings: Int? = nil
     var icon: String?
     var categories: [RecipeCategory] = []
     // Instructions: freeform and step by step
@@ -31,7 +32,7 @@ class Recipe: Identifiable {
 	@Relationship(deleteRule: .cascade, inverse: \RecipeStep.recipe)
 	var steps: [RecipeStep]
 	
-    init(name: String, descrip: String = "", categories: [RecipeCategory] = [], ingredients: [Ingredient] = [], prepTime: String = "", totalMins: Int = 0, servings: Int? = nil, icon: String? = nil,  instructions: String = "", steps: [RecipeStep] = []) {
+	init(name: String, descrip: String = "", categories: [RecipeCategory] = [], ingredients: [Ingredient] = [], prepTime: String = "", totalMins: Int = 0, servings: Int? = nil, scaledServings: Int? = nil, icon: String? = nil,  instructions: String = "", steps: [RecipeStep] = []) {
 		self.name = name
 		self.descrip = descrip
         self.categories = categories
@@ -39,6 +40,7 @@ class Recipe: Identifiable {
 		self.prepTime = prepTime
 		self.totalMins = totalMins
 		self.servings = servings
+		self.scaledServings = scaledServings
 		self.icon = icon
 		self.instructions = instructions
 		self.steps = steps

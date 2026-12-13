@@ -1,7 +1,7 @@
 //
 //  EditRecipe.swift
 //  Recipe App
-//
+//  
 //  Created by Rudy Serrato III on 8/19/26.
 //
 
@@ -16,13 +16,11 @@ struct EditRecipe: View {
 	
 // Ingredient edit sheet
 	@State private var isShowingIngredient = false
-	
 	@State private var selectedIngredient: DraftIngredient?
     
 // MARK: - Keyboard
     @FocusState private var isFocused: Bool
 	@FocusState private var instructionIsFocused: Bool
-   
     @FocusState private var focusedStep: FocusedStepField?
     
 // MARK: - Draft Init

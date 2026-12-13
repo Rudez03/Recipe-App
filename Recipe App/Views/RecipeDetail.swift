@@ -12,7 +12,6 @@ struct RecipeDetail: View {
     @Environment(\.dismiss) private var dismiss
 	
 	@State private var isShowingSteps = false
-    @State private var selectedServings: Int? = nil
     
     let recipe: Recipe
     
@@ -21,11 +20,41 @@ struct RecipeDetail: View {
         guard let original = recipe.servings, original > 0 else {
             return nil
         }
-		let target = selectedServings ?? original
+		let target = recipe.scaledServings ?? original
 		guard target > 0 else { return nil }
 		return Double(target) / Double(original)
     }
     
+    private func scaling (_ amount: String) -> Double? {
+        guard let original = IngredientConversion.parse(amount) else {
+            return nil
+        }
+        guard let factor = scaleFactor else {
+            return nil
+        }
+        
+        let result = original * factor
+        
+        guard result.isFinite else {
+            return nil
+        }
+        return result
+    }
+    
+    private func displayAmount(_ amount: String) -> String {
+		if scaleFactor == 1 {
+			return amount
+		}
+		
+        guard let scaled = scaling(amount) else {
+            return amount
+        }
+                
+        return AmountFormatter.format(original: amount, scaled: scaled)
+    }
+    
+    
+// body
     var body: some View {
             ScrollView {
                 VStack(alignment: .leading){
@@ -52,14 +81,12 @@ struct RecipeDetail: View {
                         }
                         else {
                             Label("Serving Size", systemImage: "person.crop.circle")
-
-							
 								
 						}
                     }
                     .padding(.bottom, 3)
-
-                    
+					
+// Categories
                     if !recipe.categories.isEmpty {
                         FlowLayout(spacing: 8) {
                             ForEach(
@@ -85,8 +112,53 @@ struct RecipeDetail: View {
                         Text(recipe.descrip)
                             .font(.body)
                             .multilineTextAlignment(.leading)
-                            .padding(.bottom, 30)
+                            .padding(.bottom, 20)
                     }
+                    
+// Servings....
+                    if let servings = recipe.servings, servings > 0 {
+                    //  Text("original: \(servings) servings")
+                        HStack{
+                            Button {
+								recipe.scaledServings = (recipe.scaledServings ?? servings) - 1
+                            } label: {
+                                Image(systemName: "minus")
+                            }
+                            .font(.headline.weight(.semibold))
+                            .frame(width: 44, height: 44)
+                            .glassEffect(.regular, in: Circle())
+                            .accessibilityLabel("Decrease servings")
+                            .disabled((recipe.scaledServings ?? servings) <= 1)
+                            
+                            
+                            Text("Making: \(recipe.scaledServings ?? servings) servings")
+                                .font(.headline.weight(.semibold))
+                                .padding(.horizontal, 8)
+                                .frame(height: 44)
+                                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 24))
+                            
+                            Button {
+								recipe.scaledServings = (recipe.scaledServings ?? servings) + 1
+                            } label: {
+                                Image(systemName: "plus")
+                            }
+                            .font(.headline.weight(.semibold))
+                            .frame(width: 44, height: 44)
+                            .glassEffect(.regular, in: Circle())
+                            .accessibilityLabel("Increase servings")
+                        }
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.bottom, 15)
+						
+						if let selected = recipe.scaledServings, selected != servings {
+							Button("Reset") {
+								recipe.scaledServings = nil
+							}
+							.frame(maxWidth: .infinity)
+						}
+						
+                    }
+					
                     
 // MARK: - Ingredients
                     Text("Ingredients")
@@ -96,7 +168,9 @@ struct RecipeDetail: View {
                     
                     
                     ForEach(recipe.ingredients) { ingredient in
-                        IngredientRow(displayText: ingredient.displayText,
+						IngredientRow(displayText: ingredient.formattedText(lower: displayAmount(ingredient.amount), upperAmount: ingredient.range.map { upper in
+							displayAmount(upper)
+   }),
                                       notes: ingredient.notes)
                     }
                     
@@ -290,6 +364,8 @@ struct RecipeDetail: View {
             ],
             
             totalMins: 105,
+            
+            servings: 5,
             
             instructions: """
             1. Bring a large pot of generously salted water to a boil.

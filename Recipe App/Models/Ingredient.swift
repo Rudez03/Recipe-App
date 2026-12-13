@@ -84,23 +84,27 @@ class Ingredient: Identifiable {
     
     // Displays ingredient in "amount, measurement, name", "amount, name" or "name" pattern
     var displayText: String {
-        var quantity = amount
-		if amount.isEmpty != true  {
-            if let upper = range, !upper.isEmpty {
-                quantity += " - \(upper)"
-            }
-			if unit != .none{
-				return "\(quantity) \(unit.displayName) \(name)"
-            }
-            else {
-                return "\(quantity) \(name)"
-            }
-        }
-        else {
-            return "\(name)"
-        }
+		formattedText(lower: amount, upperAmount: range)
         
     }
+	
+	func formattedText(lower: String, upperAmount: String?) -> String{
+		var quantity = lower
+		if lower.isEmpty != true  {
+			if let upper = upperAmount, !upper.isEmpty {
+				quantity += " - \(upper)"
+			}
+			if unit != .none{
+				return "\(quantity) \(unit.displayName) \(name)"
+			}
+			else {
+				return "\(quantity) \(name)"
+			}
+		}
+		else {
+			return "\(name)"
+		}
+	}
 }
 
 
