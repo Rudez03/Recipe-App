@@ -79,7 +79,7 @@ struct IngredientEditor: View {
 	@State private var isShowingRange = false
 	
 	
-	//MARK: -keyboard toolbar validation
+//MARK: - keyboard toolbar validation
 	private var disableFrac: Bool{
 		if focusedField == .amount {
 			return draftIngredient.amount.contains(".")
@@ -89,6 +89,8 @@ struct IngredientEditor: View {
 			return false
 		}
 	}
+	
+// body
     var body: some View {
         ScrollView {
 			VStack {
@@ -115,27 +117,35 @@ struct IngredientEditor: View {
 				
 				
 				// MARK: - Amount/Unit
-				HStack{
-//					ZStack{
-//						Capsule()
-//							.fill(Color.gray.opacity(0.2))
-//							.frame(height: 40)
-//							.frame(width:300 )
-//							
+				
+				if draftIngredient.isCustom {
+					TextField("to taste, pinch, dash....", text: $draftIngredient.amount)
+						.padding(.leading)
+						.font(.title3)
+						.frame(minHeight: 38)
+						.background {
+							Capsule()
+								.fill(Color.gray.opacity(0.2))
+						}
+						.frame(maxWidth: .infinity, alignment: .leading)
+						.padding(.leading)
+						.padding(.trailing)
+				} else {
+					HStack{
 						HStack{
 							// Amount
 							TextField("0", text: $draftIngredient.amount)
-                                .padding(.leading)
+								.padding(.leading)
 								.keyboardType(.decimalPad)
 								.focused($focusedField, equals: .amount)
 								.font(.title3)
 								.frame(width: 80)
-								
+							
 							
 							// Amount Range optional
 							if isShowingRange == true {
 								Text("to")
-                                    .padding(.horizontal,5)
+									.padding(.horizontal,5)
 								
 								TextField("0", text: Binding(
 									get: {
@@ -145,49 +155,62 @@ struct IngredientEditor: View {
 										draftIngredient.range = newText
 									}
 								))
-                                .focused($focusedField, equals: .range)
-                                .font(.title3)
-                                .padding(.leading)
-                                .frame(width: 80)
-                                .keyboardType(.decimalPad)
+								.focused($focusedField, equals: .range)
+								.font(.title3)
+								.padding(.leading)
+								.frame(width: 80)
+								.keyboardType(.decimalPad)
 								
-
+								
 							}
 							
 							Divider()
 								.frame(height: 30)
-//								.frame(width: 50)
+							//								.frame(width: 50)
 							
 							// Unit picker
-                            Picker("Unit", selection: $draftIngredient.unit) {
-                                ForEach(IngredientUnit.allCases, id: \.self) { unit in
+							Picker("Unit", selection: $draftIngredient.unit) {
+								ForEach(IngredientUnit.allCases, id: \.self) { unit in
 									Text(unit.displayName)
 										.tag(unit)
-                                
-                                    
-                                }
-                            }
-                            .tint(.primary)
-                            .fixedSize(horizontal: true, vertical: false)
+									
+									
+								}
+							}
+							.tint(.primary)
+							.fixedSize(horizontal: true, vertical: false)
 						}
+					}
+					.frame(minHeight: 38)
+					.background {
+						Capsule()
+							.fill(Color.gray.opacity(0.2))
+					}
+					.frame(maxWidth: .infinity, alignment: .leading)
+					.padding(.leading)
+					.padding(.trailing)
+					
 				}
-                .background {
-                    Capsule()
-                        .fill(Color.gray.opacity(0.2))
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-				.padding(.leading)
-				.padding(.trailing)
-                
-				Button {
-					isShowingRange = true
-				} label: {
-					Text("Range")
-				}
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading)
-				//.padding(.bottom)
 				
+				HStack{
+					Button {
+						isShowingRange = true
+					} label: {
+						Text("Range")
+					}
+					.disabled(draftIngredient.isCustom)
+					.padding(.trailing,10)
+					
+					Button {
+						draftIngredient.isCustom.toggle()
+					} label: {
+						Text("Custom")
+					}
+					
+				}
+				.frame(maxWidth: .infinity, alignment: .leading)
+				.padding(.leading)
+				//.padding(.bottom)
 				
 				// MARK: - Notes Optional
 				TextField("Add Notes", text: $draftIngredient.notes, axis: .vertical)
@@ -287,6 +310,10 @@ struct IngredientEditor: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save"){
+					if draftIngredient.isCustom {
+						draftIngredient.unit = .none
+						draftIngredient.range = nil
+					}
                     onSave(draftIngredient)
                     dismiss()
                 }

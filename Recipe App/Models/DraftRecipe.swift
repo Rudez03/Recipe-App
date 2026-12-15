@@ -48,6 +48,7 @@ struct DraftIngredient: Identifiable {
     var id: UUID
     var name: String
     var amount: String
+	var isCustom: Bool = false
 	var range: String?
     var unit: IngredientUnit
     var notes: String
@@ -56,6 +57,7 @@ struct DraftIngredient: Identifiable {
         self.id = ingredient.id
         self.name = ingredient.name
         self.amount = ingredient.amount
+		self.isCustom = ingredient.isCustom
 		self.range = ingredient.range
         self.unit = ingredient.unit
         self.notes = ingredient.notes
@@ -65,6 +67,7 @@ struct DraftIngredient: Identifiable {
         self.id = UUID()
         self.name = name
         self.amount = ""
+		self.isCustom = false
 		self.range = nil
         self.unit = .none
         self.notes = ""

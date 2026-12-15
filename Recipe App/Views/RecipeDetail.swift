@@ -171,12 +171,19 @@ struct RecipeDetail: View {
                         .padding(.bottom, 5)
                     
                     
-                    ForEach(recipe.ingredients) { ingredient in
-						IngredientRow(displayText: ingredient.formattedText(lower: displayAmount(ingredient.amount), upperAmount: ingredient.range.map { upper in
-							displayAmount(upper)
-   }),
-                                      notes: ingredient.notes)
-                    }
+					ForEach(recipe.ingredients) { ingredient in
+						if ingredient.isCustom {
+							IngredientRow(
+								displayText: ingredient.displayText,
+								notes: ingredient.notes
+							)
+						} else {
+							IngredientRow(displayText: ingredient.formattedText(lower: displayAmount(ingredient.amount), upperAmount: ingredient.range.map { upper in
+								displayAmount(upper)
+							}),
+										  notes: ingredient.notes)
+						}
+					}
                     
                     
 // MARK: - Instructions

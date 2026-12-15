@@ -57,15 +57,17 @@ class Ingredient: Identifiable {
 	// MARK: - Ingredient data
     var name: String
     var amount: String
+	var isCustom: Bool = false
 	var range: String? = nil
     var unit: IngredientUnit
     var notes: String
     
     var recipe: Recipe? = nil
     
-	init(name: String, amount: String = "", range: String? = nil, unit: IngredientUnit = IngredientUnit.none, notes: String = "") {
+	init(name: String, amount: String = "", isCustom: Bool = false, range: String? = nil, unit: IngredientUnit = IngredientUnit.none, notes: String = "") {
 		self.name = name
 		self.amount = amount
+		self.isCustom = isCustom
 		self.range = range
 		self.unit = unit
 		self.notes = notes
