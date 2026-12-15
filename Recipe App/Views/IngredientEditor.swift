@@ -113,9 +113,6 @@ struct IngredientEditor: View {
                     }
                 
                 
-                
-				
-				
 				// MARK: - Amount/Unit
 				
 				if draftIngredient.isCustom {
@@ -199,10 +196,11 @@ struct IngredientEditor: View {
 						Text("Range")
 					}
 					.disabled(draftIngredient.isCustom)
-					.padding(.trailing,10)
+					.padding(.trailing, 10)
 					
 					Button {
 						draftIngredient.isCustom.toggle()
+                        draftIngredient.amount = ""
 					} label: {
 						Text("Custom")
 					}
