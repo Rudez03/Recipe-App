@@ -31,13 +31,37 @@ enum RecipeCategory: String, CaseIterable, Codable, Hashable {
     
     var tagColor: Color {
         switch self {
-            case .breakfast: return .blue
-            case .lunch: return .green
-            case .dinner: return .red
-            case .appetizers: return .orange
-            case .snacks: return .purple
-            case .desserts: return .pink
-            case .drinks: return .cyan
+            case .breakfast: return Color.categoryBreakfast
+            case .lunch: return Color.categoryLunch
+            case .dinner: return Color.categoryDinner
+            case .appetizers: return Color.categoryAppetizers
+            case .snacks: return Color.categorySnacks
+            case .desserts: return Color.categoryDesserts
+            case .drinks: return Color.categoryDrinks
+        }
+    }
+    
+    var iconName: String {
+        switch self {
+            case .breakfast: return "sunrise.fill"
+            case .lunch: return "pizza.slice"
+            case .dinner: return "fork.knife"
+            case .appetizers: return "carrot.fill"
+            case .snacks: return "popcorn.fill"
+            case .desserts: return "birthday.cake.fill"
+            case .drinks: return "cup.and.saucer.fill"
+        }
+    }
+    
+    var iconColor: Color {
+        switch self {
+            case .breakfast: return .breakfastIcon
+            case .lunch: return .lunchIcon
+            case .dinner: return .dinnerIcon
+            case .appetizers: return .appetizersIcon
+            case .snacks: return .snacksIcon
+            case .desserts: return .dessertsIcon
+            case .drinks: return .drinksIcon
         }
     }
 }

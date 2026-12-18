@@ -52,7 +52,7 @@ class Recipe: Identifiable {
     // MARK: - Computed Properties
     var displayTime: String {
         if totalMins == 0 {
-            return "N/A"
+            return "Time not set"
         }
         else {
             let hours = totalMins/60
